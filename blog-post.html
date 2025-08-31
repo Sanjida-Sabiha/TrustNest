@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="assets/img/footer-logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustNest || Blog Details Page</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/aos.css">
+</head>
+<body>
+    <!-- Header Area Start Here -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="flex justify-between items-center py-5">
+                    <div>
+                        <a class="" href="index.html">
+                            <img class="flex-shrink-0" src="assets/img/logo.svg" alt="logo">
+                        </a>
+                    </div>
+                    
+                    <!-- Desktop menu -->
+                    <div class="hidden lg:block">
+                        <ul class="flex list-none items-center w-full">
+                            <li class="pr-[21px]"><a href="index.html" class="text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Home</a></li>
+                            <li class="px-[21px]"><a href="about.html" class="text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">About Us</a></li>
+                            <li class="px-[21px]"><a href="insurance.html" class="text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Insurance</a></li>
+                            <li class="px-[21px]"><a href="plans.html" class="text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Plans</a></li>
+                            <li class="group flex items-center relative" id="featuresDropdown">
+                                <a href="#" class="pl-[21px] inline-flex items-center text-lg font-Sora font-normal leading-6 text-secondaryColor ">
+                                    Pages
+                                    <svg id="dropdownIcon" class="ml-2 transition-transform duration-200 group-hover:rotate-180" xmlns="http://www.w3.org/2000/svg" width="11" height="6" fill="none" viewBox="0 0 11 6">
+                                        <path d="M1.5 1L5.5 5L9.5 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </a>
+                                <!-- Dropdown content -->
+                                <ul id="dropdownMenu" class="bg-white absolute -left-12 top-[1.6rem] w-60 py-1 list-none border border-primaryColor border-opacity-75 rounded-md hidden z-10">
+                                    <li>
+                                        <a href="blog.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Blog Page</a>
+                                    </li>
+                                    <li>
+                                        <a href="blog-post.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Blog Details Page</a>
+                                    </li>
+                                    <li>
+                                        <a href="insurance-details.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Insurance Details Page</a>
+                                    </li>
+                                    <li>
+                                        <a href="contact.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Contact Page</a>
+                                    </li>
+                                    <li>
+                                        <a href="404.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">404 Page</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div  onclick="openModal('signInModal'); return false;" class=" hidden lg:flex items-center group">
+                            <a href="#" class="bg-primaryColor py-2 px-7 rounded-R_100 text-white font-Sora font-medium text-base leading-7">Sign In</a>
+                            <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-primaryColor w-11 h-11 rounded-full items-center flex justify-center">
+                                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg> 
+                            </a>
+                        </div>
+                        <!-- Container for loading modals -->
+                        <div id="modalContainer"></div>
+                    </div>
+
+                    <!-- Menu button for mobile -->
+                    <div class="flex items-center lg:hidden sm:block">
+                        <button id="mobileMenuButton" class="focus:outline-none">
+                            <svg id="menuIcon" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="black">
+                                <path id="menuOpenIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                                <path id="menuCloseIcon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <!-- Mobile Menu -->
+                <div id="mobileMenu" class="border-b border-b-gray-50 hidden rounded mx-5 mt-2 transition-height transition-all duration-1000 ease-in-out overflow-hidden absolute inset-x-0 top-16 z-20 bg-cardBg2">
+                    <div class="py-10">
+                        <ul class="dropdown flex flex-col gap-y-5">
+                            <li class="px-5"><a href="index.html" class="text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Home</a></li>
+                            <li class="px-5"><a href="about.html" class="text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">About</a></li>
+                            <li class="px-5"><a href="insurance.html" class="text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Insurance</a></li>
+                            <li class="px-5"><a href="plans.html" class="text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Plans</a></li>
+                            <li class="px-5 group relative">
+                                <!-- Icon added here for the mobile menu -->
+                                <a href="javascript:void(0);" id="mobileFeaturesToggle" class=" pb-5 flex justify-between text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg items-center">
+                                    Pages
+                                    <svg id="mobileDropdownIcon" class="ml-2 transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="11" height="6" fill="none" viewBox="0 0 11 6">
+                                        <path d="M1.5 1L5.5 5L9.5 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </a>
+                                <ul id="mobileDropdownMenu" class="hidden bg-bg mb-5 rounded-md shadow-2xl bg-white">
+                                    <!-- Dropdown items -->
+                                    <li>
+                                        <a href="blog.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Blog Page</a>
+                                    </li>
+                                    <li>
+                                        <a href="blog-post.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Blog Details Page</a>
+                                    </li>
+                                    <li>
+                                        <a href="insurance-details.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Insurance Details Page</a>
+                                    </li>
+                                    <li>
+                                        <a href="contact.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Contact Page</a>
+                                    </li>
+                                    <li>
+                                        <a href="404.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">404 Page</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mb-10">
+                        <div  onclick="openModal('signInModal'); return false;" class=" lg:hidden flex items-center justify-center group">
+                            <a href="#" class="bg-primaryColor py-2 px-7 rounded-R_100 text-white font-Sora font-medium text-base leading-7">Sign In</a>
+                            <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-primaryColor w-11 h-11 rounded-full items-center flex justify-center">
+                                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg> 
+                            </a>
+                        </div>
+                        <!-- Container for loading modals -->
+                        <div id="modalContainer"></div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- Header Area End Here -->
+
+    <!-- Banner Area Start Here -->
+    <section class="relative">
+        <div class="container">
+            <div class="lg:mt-[100px] mt-10">
+                <div
+                data-aos="fade-down"
+                data-aos-duration="1000"
+                data-aos-offset="20"
+                data-aos-once="true"
+                class="lg:w-850 w-full">
+                    <span class="text-secondaryColor font-Sora font-normal text-lg leading-8">November 3, 2024</span>
+                    <h4 class="text-primaryColor font-Sora font-semibold md:text-48xl text-34xl leading-44 md:leading-58 pt-[30px]">Top Tips for Choosing the Right Insurance Plan</h4>
+                    <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 md:pt-[30px] pt-4">Choosing the right plan can be complex. Our tips simplify the process to help you make an informed decision.</p>
+                </div>
+                <div
+                data-aos="fade-down"
+                data-aos-duration="1000"
+                data-aos-offset="20"
+                data-aos-once="true"
+                class="flex lg:flex-row flex-col justify-between gap-[30px] md:mt-12 mt-7">
+                    <div class="lg:w-850 w-full">
+                        <img
+                        data-aos="zoom-in"
+                        data-aos-duration="1000"
+                        data-aos-offset="20"
+                        data-aos-once="true"
+                        class="" src="assets/img/blogPage/blog-post.png" alt="">
+                        <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 md:pt-12 pt-7">Choosing the right insurance plan can feel like a big decision, especially with so many options available. Whether you’re considering health, life, or property insurance, making the right choice is essential for protecting yourself and your loved ones from financial setbacks. Here are some top tips to help guide you through selecting the insurance plan that best fits your all the needs.</p>
+                        <div class="lg:hidden block border-l border-l-borderColor mt-[30px]">
+                            <ul class="">
+                                <li class="pl-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#1" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">1. Assess Your Needs and Priorities</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#2" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">2. Understand the Coverage Options</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#3" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">3. Compare Plans and Premiums</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#4" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">4. Look for a Flexible Plan</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#5" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">5. Check the Deductibles and Co-pays</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#6" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">6. Research the Insurer’s Reputation</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#7" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">7. Know the Exclusions and Limitations</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#8" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">8. Consider the Add-Ons or Riders</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#9" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">9. Evaluate the Plan’s Claim Settlement Ratio</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#10" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">10. Think About Long-Term Benefits</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#11" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">In Conclusion</a></li>
+                            </ul>
+                        </div>
+                        <div id="1" class="md:mt-12 mt-7">
+                            <h4 class="text-primaryColor font-Sora font-semibold md:text-28xl text-24xl leading-34 md:leading-38">1. Assess Your Needs and Priorities</h4>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 pt-[18px]">Every person’s insurance needs are unique, and the best plan for one person may not work for another. Consider factors such as your age, health status, financial responsibilities, and family situation.</p>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 md:pt-[18px] pt-2">For example, if you’re single and healthy, a basic health insurance plan may be sufficient. However, if you have dependents, you might need a more comprehensive plan with family coverage.</p>
+                        </div>
+
+                        <div id="2" class="md:mt-12 mt-7">
+                            <h4 class="text-primaryColor font-Sora font-semibold md:text-28xl text-24xl leading-34 md:leading-38">2. Understand the Coverage Options</h4>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 pt-[18px]">Familiarize yourself with what the plan covers. For health insurance, check if it includes hospital visits, prescriptions, preventive care, and mental health services.</p>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 md:pt-[18px] pt-2">For property or auto insurance, ensure that the coverage includes both liability and damage to property or vehicles. Some plans also offer additional coverage for things like natural disasters or theft, which could be worth considering depending on your location and assets.</p>
+                        </div>
+
+                        <div id="3" class="md:mt-12 mt-7">
+                            <h4 class="text-primaryColor font-Sora font-semibold md:text-28xl text-24xl leading-34 md:leading-38">3. Compare Plans and Premiums</h4>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 pt-[18px]">Premiums can vary significantly between providers for similar coverage. Use online comparison tools to evaluate different plans, or consult with an insurance agent.</p>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 md:pt-[18px] pt-2">Remember that cheaper isn’t always better. A low-cost plan may mean higher out-of-pocket costs later on, so find a balance between affordable premiums and comprehensive coverage.</p>
+                        </div>
+
+                        <div id="4" class="md:mt-12 mt-7">
+                            <h4 class="text-primaryColor font-Sora font-semibold md:text-28xl text-24xl leading-34 md:leading-38">4. Look for a Flexible Plan</h4>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 pt-[18px]">Life is full of changes, and your insurance needs may shift over time. Consider plans that offer flexibility, such as the ability to adjust your coverage, add riders, or switch policies without hefty penalties.</p>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 md:pt-[18px] pt-2">Some insurers offer customizable policies, allowing you to select and pay for only what you need, which can be beneficial as your lifestyle or family dynamics change.</p>
+                        </div>
+
+                        <div id="5" class="md:mt-12 mt-7">
+                            <h4 class="text-primaryColor font-Sora font-semibold md:text-28xl text-24xl leading-34 md:leading-38">5. Check the Deductibles and Co-pays</h4>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 pt-[18px]">The deductible is the amount you need to pay before your insurance kicks in, and co-pays are the fixed fees you pay for certain services. Plans with lower premiums often have higher deductibles and co-pays, which could result in higher costs if you need to make frequent claims.</p>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 md:pt-[18px] pt-2">Evaluate whether you’re comfortable with these costs, especially for health insurance. If you expect to use your insurance often, a plan with higher premiums but lower deductibles might make more financial sense.</p>
+                        </div>
+
+                        <div id="6" class="md:mt-12 mt-7">
+                            <h4 class="text-primaryColor font-Sora font-semibold md:text-28xl text-24xl leading-34 md:leading-38">6. Research the Insurer’s Reputation</h4>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 pt-[18px]">An insurance plan is only as good as the company behind it. Research the insurer’s reputation in terms of customer service, claims process, and financial stability.</p>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 md:pt-[18px] pt-2">Check online reviews, ask friends or family, and consult independent ratings from organizations like AM Best or the Better Business Bureau to get a sense of the company’s reliability.</p>
+                        </div>
+
+                        <div id="7" class="md:mt-12 mt-7">
+                            <h4 class="text-primaryColor font-Sora font-semibold md:text-28xl text-24xl leading-34 md:leading-38">7. Know the Exclusions and Limitations</h4>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 pt-[18px]">Every insurance policy has exclusions, or things it doesn’t cover, and limitations, such as coverage caps. Make sure you understand what isn’t covered to avoid unpleasant surprises.</p>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 md:pt-[18px] pt-2">For instance, some health insurance plans may not cover certain medications, treatments, or pre-existing conditions. Knowing these details can help you decide if a plan will truly meet your needs.</p>
+                        </div>
+
+                        <div id="8" class="md:mt-12 mt-7">
+                            <h4 class="text-primaryColor font-Sora font-semibold md:text-28xl text-24xl leading-34 md:leading-38">8. Consider the Add-Ons or Riders</h4>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 pt-[18px]">Many insurers offer add-ons or riders to enhance your coverage. These could include critical illness coverage, accident protection, or additional disability coverage.</p>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 md:pt-[18px] pt-2">While they increase your premium, these add-ons can provide additional peace of mind, especially if you’re concerned about specific health risks or financial responsibilities.</p>
+                        </div>
+
+                        <div id="9" class="md:mt-12 mt-7">
+                            <h4 class="text-primaryColor font-Sora font-semibold md:text-28xl text-24xl leading-34 md:leading-38">9. Evaluate the Plan’s Claim Settlement Ratio</h4>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 pt-[18px]">The claim settlement ratio is a key indicator of an insurer’s reliability when it comes to honoring claims. A high claim settlement ratio indicates that the insurer pays out most claims, which is crucial during an emergency.</p>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 md:pt-[18px] pt-2">This metric can be particularly important for life and health insurance, where timely claim settlement can make a significant difference.</p>
+                        </div>
+
+                        <div id="10" class="md:mt-12 mt-7">
+                            <h4 class="text-primaryColor font-Sora font-semibold md:text-28xl text-24xl leading-34 md:leading-38">10. Think About Long-Term Benefits</h4>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 pt-[18px]">Some insurance policies, like life or health insurance, offer long-term benefits or bonuses. For example, certain life insurance plans accumulate a cash value over time, or some health plans provide annual wellness benefits.</p>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 md:pt-[18px] pt-2">Choosing a policy with potential for long-term growth can be a good strategy if you want your premiums to offer future financial rewards.</p>
+                        </div>
+
+                        <div id="11" class="md:mt-12 mt-7">
+                            <h4 class="text-primaryColor font-Sora font-semibold md:text-28xl text-24xl leading-34 md:leading-38">In Conclusion</h4>
+                            <p class="text-secondaryColor font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 pt-[18px]">Choosing the right insurance plan doesn’t have to be daunting. By assessing your needs, understanding your options, and considering both coverage and costs, you can select a plan that’s best suited for your lifestyle and goals. Remember, insurance is a safeguard for the unexpected—taking the time to choose wisely can save you both money and stress.</p>
+                        </div>
+                    </div>
+                    <div class="lg:w-410 w-full lg:sticky lg:top-20 lg:h-[650px]">
+                        <div class="border border-primaryColor border-opacity-20 rounded-[15px] p-[15px]">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-normal font-Sora text-lg leading-8 text-secondaryColor">Category</h4>
+                                <span class="inline-block py-2 px-6 bg-primaryColor bg-opacity-5 rounded-R_100 font-Sora font-normal text-sm leading-6 text-primaryColor">Insurance</span>
+                            </div>
+                        </div>
+                        <div class="mt-[30px] border border-primaryColor border-opacity-20 rounded-[15px] p-[15px]">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-normal font-Sora text-lg leading-8 text-secondaryColor">Share</h4>
+                                <div class="flex gap-3">
+                                    <a href="https://www.facebook.com/" target="_blank" class="group">
+                                        <svg class="rounded-full bg-primaryColor bg-opacity-5 group-hover:bg-btnBg group-hover:transition group-hover:ease-in-out group-hover:duration-500" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+                                            <path d="M21.4758 18.8746L21.8908 16.341H19.2968V14.6969C19.2968 14.0039 19.659 13.3279 20.8209 13.3279H22V11.1711C22 11.1711 20.9301 11 19.9069 11C17.7708 11 16.3746 12.2136 16.3746 14.4103V16.3414H14V18.875H16.3746V25H19.2968V18.875L21.4758 18.8746Z" fill="#04225E" class="group-hover:fill-white group-hover:transition group-hover:ease-in-out group-hover:duration-500"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://www.instagram.com/" target="_blank" class="block group">
+                                        <svg class="rounded-full bg-primaryColor bg-opacity-5 group-hover:bg-btnBg group-hover:transition group-hover:ease-in-out group-hover:duration-500" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+                                            <path d="M18.0001 11C16.099 11 15.8606 11.0081 15.114 11.0421C14.3689 11.0761 13.86 11.1945 13.4148 11.3675C12.9544 11.5464 12.5641 11.7857 12.1749 12.1749C11.7857 12.564 11.5464 12.9545 11.3675 13.4148C11.1944 13.86 11.0761 14.3689 11.0421 15.114C11.008 15.8606 11 16.099 11 18.0001C11 19.9012 11.008 20.1396 11.0421 20.8863C11.0761 21.6313 11.1944 22.1402 11.3675 22.5854C11.5464 23.0458 11.7858 23.4361 12.1749 23.8253C12.5641 24.2145 12.9544 24.4539 13.4148 24.6328C13.86 24.8058 14.3689 24.9241 15.114 24.9581C15.8606 24.9922 16.099 25.0002 18.0001 25.0002C19.9012 25.0002 20.1396 24.9922 20.8863 24.9581C21.6313 24.9241 22.1402 24.8058 22.5854 24.6328C23.0458 24.4539 23.4361 24.2145 23.8253 23.8253C24.2145 23.4361 24.4539 23.0458 24.6328 22.5854C24.8058 22.1402 24.9241 21.6313 24.9581 20.8863C24.9922 20.1396 25.0002 19.9012 25.0002 18.0001C25.0002 16.099 24.9922 15.8606 24.9581 15.114C24.9241 14.3689 24.8058 13.86 24.6328 13.4148C24.4539 12.9545 24.2145 12.564 23.8253 12.1749C23.4361 11.7857 23.0458 11.5464 22.5854 11.3675C22.1402 11.1945 21.6313 11.0761 20.8863 11.0421C20.1396 11.0081 19.9012 11 18.0001 11ZM18.0001 12.2613C19.8692 12.2613 20.0906 12.2684 20.8288 12.3021C21.5113 12.3332 21.8819 12.4473 22.1286 12.5431C22.4553 12.6701 22.6885 12.8218 22.9335 13.0667C23.1784 13.3117 23.3301 13.5449 23.4571 13.8716C23.553 14.1183 23.667 14.489 23.6981 15.1715C23.7318 15.9096 23.739 16.131 23.739 18.0001C23.739 19.8692 23.7318 20.0906 23.6981 20.8288C23.667 21.5113 23.553 21.8819 23.4571 22.1286C23.3301 22.4553 23.1784 22.6885 22.9335 22.9335C22.6885 23.1784 22.4553 23.3301 22.1286 23.4571C21.8819 23.553 21.5113 23.667 20.8288 23.6981C20.0907 23.7318 19.8694 23.739 18.0001 23.739C16.1309 23.739 15.9095 23.7318 15.1715 23.6981C14.4889 23.667 14.1183 23.553 13.8717 23.4571C13.5449 23.3301 13.3117 23.1784 13.0668 22.9335C12.8218 22.6885 12.6701 22.4553 12.5431 22.1286C12.4473 21.8819 12.3332 21.5113 12.3021 20.8288C12.2684 20.0906 12.2613 19.8692 12.2613 18.0001C12.2613 16.131 12.2684 15.9096 12.3021 15.1715C12.3332 14.4889 12.4473 14.1183 12.5431 13.8717C12.6701 13.5449 12.8218 13.3117 13.0667 13.0668C13.3117 12.8218 13.5449 12.6701 13.8716 12.5431C14.1183 12.4473 14.489 12.3332 15.1715 12.3021C15.9096 12.2684 16.131 12.2613 18.0001 12.2613" fill="#04225E" class="group-hover:fill-white group-hover:transition group-hover:ease-in-out group-hover:duration-500"/>
+                                            <path d="M18.0004 20.3339C16.7117 20.3339 15.667 19.2892 15.667 18.0006C15.667 16.7118 16.7117 15.6672 18.0004 15.6672C19.2891 15.6672 20.3338 16.7118 20.3338 18.0006C20.3338 19.2892 19.2891 20.3339 18.0004 20.3339ZM18.0004 14.4059C16.0151 14.4059 14.4058 16.0152 14.4058 18.0006C14.4058 19.9858 16.0151 21.5952 18.0004 21.5952C19.9857 21.5952 21.5951 19.9858 21.5951 18.0006C21.5951 16.0152 19.9857 14.4059 18.0004 14.4059ZM22.5771 14.2639C22.5771 14.7278 22.201 15.1039 21.7371 15.1039C21.2732 15.1039 20.8971 14.7278 20.8971 14.2639C20.8971 13.7999 21.2732 13.4238 21.7371 13.4238C22.201 13.4238 22.5771 13.7999 22.5771 14.2639Z" fill="#04225E" class="group-hover:fill-white group-hover:transition group-hover:ease-in-out group-hover:duration-500"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://twitter.com/" target="_blank" class="block group">
+                                        <svg class="rounded-full bg-primaryColor bg-opacity-5 group-hover:bg-btnBg group-hover:transition group-hover:ease-in-out group-hover:duration-500" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+                                            <path d="M25 13.4205C24.4758 13.6655 23.9197 13.8263 23.3503 13.8975C23.9434 13.5226 24.3988 12.9289 24.6132 12.2215C24.0494 12.5744 23.4326 12.823 22.7893 12.9567C22.2654 12.3679 21.5189 12 20.6928 12C19.1065 12 17.8204 13.3564 17.8204 15.0293C17.8204 15.2668 17.8458 15.498 17.8948 15.7198C15.5077 15.5934 13.3913 14.3874 11.9746 12.5545C11.7274 13.002 11.5858 13.5224 11.5858 14.0775C11.5858 15.1285 12.0929 16.0557 12.8635 16.599C12.4074 16.584 11.9613 16.454 11.5625 16.2201C11.5624 16.2328 11.5624 16.2454 11.5624 16.2582C11.5624 17.726 12.5524 18.9504 13.8663 19.2287C13.4434 19.35 12.9997 19.3678 12.5693 19.2806C12.9347 20.4841 13.9955 21.3599 15.2523 21.3845C14.2693 22.1969 13.0308 22.6813 11.6852 22.6813C11.4533 22.6813 11.2247 22.6669 11 22.6389C12.2711 23.4985 13.7809 24 15.4029 24C20.6861 24 23.5751 19.3838 23.5751 15.3807C23.5751 15.2493 23.5723 15.1186 23.5668 14.9887C24.1291 14.56 24.6144 14.0289 25 13.4205Z" fill="#04225E" class="group-hover:fill-white group-hover:transition group-hover:ease-in-out group-hover:duration-500"/>
+                                        </svg>
+                                    </a>
+                                    <a href="#" target="_blank" class="block group">
+                                        <svg class="rounded-full bg-primaryColor bg-opacity-5 group-hover:bg-btnBg group-hover:transition group-hover:ease-in-out group-hover:duration-500" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M16.2003 15.8783H18.8001V17.1733C19.1746 16.4285 20.135 15.7593 21.5777 15.7593C24.3434 15.7593 25 17.2419 25 19.9621V25H22.2V20.5816C22.2 19.0325 21.8255 18.1589 20.8721 18.1589C19.5498 18.1589 19.0003 19.1004 19.0003 20.5809V25H16.2003V15.8783ZM11.399 24.881H14.199V15.7593H11.399V24.881ZM14.6001 12.785C14.6002 13.0197 14.5537 13.2521 14.4632 13.4686C14.3727 13.6852 14.2401 13.8816 14.073 14.0464C13.7345 14.3828 13.2763 14.5712 12.799 14.57C12.3226 14.5697 11.8654 14.3818 11.5264 14.0471C11.3599 13.8817 11.2278 13.6851 11.1374 13.4685C11.0471 13.2519 11.0004 13.0197 11 12.785C11 12.3111 11.189 11.8575 11.5271 11.5229C11.8658 11.1877 12.3232 10.9998 12.7997 11C13.2771 11 13.7349 11.1883 14.073 11.5229C14.4104 11.8575 14.6001 12.3111 14.6001 12.785Z" fill="#04225E" class="group-hover:fill-white group-hover:transition group-hover:ease-in-out group-hover:duration-500"/>
+                                        </svg> 
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:block hidden border-l border-l-borderColor mt-[30px]">
+                            <ul class="">
+                                <li class="pl-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#1" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">1. Assess Your Needs and Priorities</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#2" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">2. Understand the Coverage Options</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#3" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">3. Compare Plans and Premiums</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#4" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">4. Look for a Flexible Plan</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#5" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">5. Check the Deductibles and Co-pays</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#6" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">6. Research the Insurer’s Reputation</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#7" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">7. Know the Exclusions and Limitations</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#8" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">8. Consider the Add-Ons or Riders</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#9" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">9. Evaluate the Plan’s Claim Settlement Ratio</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#10" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">10. Think About Long-Term Benefits</a></li>
+                                <li class="pl-4 mt-4 border-l border-l-transparent hover:text-btnBg hover:border-l-btnBg hover:transition hover:ease-in-out hover:duration-500"><a href="#11" class="block font-font_Clash text-secondaryColor hover:text-primaryColor hover:transition hover:duration-300 hover:ease-in-out font-normal text-base leading-7">In Conclusion</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Banner Area End Here -->
+
+    
+    
+
+    <!-- Similar Blog Area Start Here -->
+    <section class="lg:mt-[150px] md:mt-20 mt-10 xl:w-[1400px] w-auto mx-5 xl:mx-auto rounded-R_30 bg-cardBg">
+        <div class="container">
+            <div
+            data-aos="fade-down"
+            data-aos-duration="1000"
+            data-aos-offset="20"
+            data-aos-once="true"
+            class="lg:py-[100px] py-10">
+                <h4 class="font-Sora font-bold md:text-58xl text-36xl leading-46 md:leading-68 text-primaryColor text-center">Similar Posts</h4>
+                <div class="grid xl:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-[30px] lg:mt-[70px] mt-10">
+                    <div class="group">
+                        <img src="assets/img/blogPage/image-10.png" alt="">
+                        <div class="mt-[30px]">
+                            <span class="font-Sora font-sm leading-6 text-secondaryColor border border-primaryColor border-opacity-20 py-2 px-6 rounded-R_100">Insurance</span>
+                            <h4 class="font-Sora font-semibold md:text-24xl text-xl leading-8 md:leading-34 text-primaryColor pt-[15px]"><a href="blog.html" class="transition ease-in-out duration-500 group-hover:text-btnBg group-hover:transition group-hover:duration-500 group-hover:ease-in-out">Common Insurance Myths Debunked</a></h4>
+                            <p class="font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 text-secondaryColor pt-[15px]">Think insurance is too costly or complicated? We debunk common myths that might be holding you back.</p>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <img src="assets/img/blogPage/image-11.png" alt="">
+                        <div class="mt-[30px]">
+                            <span class="font-Sora font-sm leading-6 text-secondaryColor border border-primaryColor border-opacity-20 py-2 px-6 rounded-R_100">Insurance</span>
+                            <h4 class="font-Sora font-semibold md:text-24xl text-xl leading-8 md:leading-34 text-primaryColor pt-[15px]"><a href="blog.html" class="transition ease-in-out duration-500 group-hover:text-btnBg group-hover:transition group-hover:duration-500 group-hover:ease-in-out">Insurance for Small Businesses: What You Need to Know</a></h4>
+                            <p class="font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 text-secondaryColor pt-[15px]">Think insurance is too costly or complicated? We debunk common myths that might be holding you back.</p>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <img src="assets/img/blogPage/image-12.png" alt="">
+                        <div class="mt-[30px]">
+                            <span class="font-Sora font-sm leading-6 text-secondaryColor border border-primaryColor border-opacity-20 py-2 px-6 rounded-R_100">Insurance</span>
+                            <h4 class="font-Sora font-semibold md:text-24xl text-xl leading-8 md:leading-34 text-primaryColor pt-[15px]"><a href="blog.html" class="transition ease-in-out duration-500 group-hover:text-btnBg group-hover:transition group-hover:duration-500 group-hover:ease-in-out">Preparing for the Unexpected: Why Insurance Matters</a></h4>
+                            <p class="font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 text-secondaryColor pt-[15px]">Think insurance is too costly or complicated? We debunk common myths that might be holding you back.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Similar Blog Area End Here -->
+
+    <!-- Footer Area Start Here -->
+    <footer class="my-5 xl:w-[1400px] w-auto mx-5 xl:mx-auto bg-primaryColor rounded-R_30">
+        <div class="container">
+            <div
+            data-aos="fade-down"
+            data-aos-duration="1000"
+            data-aos-offset="20"
+            data-aos-once="true"
+            class="lg:pt-[100px] pt-[30px] pb-[30px]">
+                <div class="flex lg:flex-row flex-col flex-wrap justify-between items-start xl:gap-[100px] lg:gap-0 gap-7"> 
+                    <div class="md:w-430 w-full">
+                        <a href="index.html">
+                            <img src="assets/img/footer-logo.svg" alt="">
+                        </a>
+                        <div class="mt-[30px]">
+                            <form class="flex md:flex-row flex-col gap-2">
+                                <input class="md:w-[238px] w-full bg-white bg-opacity-15 rounded-R_100 text-white text-opacity-75 py-2 pl-6" type="text" placeholder="Email address">
+                                <div class="flex items-center group">
+                                    <a href="#" class="py-2 md:w-[132px] w-64 text-center rounded-R_100 bg-btnBg text-white font-Sora font-medium text-base leading-7">Subscribe</a>
+                                    <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-btnBg w-11 h-11 rounded-full items-center flex justify-center">
+                                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg> 
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                        <p class="pt-4 font-Sora font-normal md:text-base text-sm leading-6 md:leading-7 text-white text-opacity-75">By clicking “Subscribe” you agree to the <a href="#" class="text-white underline">Terms & Conditions</a></p>
+                    </div>
+                    <div>
+                        <h4 class="font-Sora font-semibold text-xl leading-8 text-white">Quick Links</h4>
+                        <ul class="mt-8">
+                            <li><a href="index.html" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75 hover:text-white hover:transition hover:ease-in-out hover:duration-500">Home</a></li>
+                            <li class="pt-4"><a href="about.html" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75 hover:text-white hover:transition hover:ease-in-out hover:duration-500">About Us</a></li>
+                            <li class="pt-4"><a href="insurance.html" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75 hover:text-white hover:transition hover:ease-in-out hover:duration-500">Insurance</a></li>
+                            <li class="pt-4"><a href="plans.html" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75 hover:text-white hover:transition hover:ease-in-out hover:duration-500">Plans</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-Sora font-semibold text-xl leading-8 text-white">Company</h4>
+                        <ul class="mt-8">
+                            <li><a href="blog.html" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75 hover:text-white hover:transition hover:ease-in-out hover:duration-500">Blog</a></li>
+                            <li class="pt-4"><a href="contact.html" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75 hover:text-white hover:transition hover:ease-in-out hover:duration-500">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="xl:w-[300px] w-full">
+                        <h4 class="font-Sora font-semibold text-xl leading-8 text-white">Location</h4>
+                        <ul class="mt-8">
+                            <li class=""><a href="#" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75"><span class="text-opacity-100 text-white font-medium">Address:</span> 123 Insurance Avenue Blissville, Serenity City, 45678</a></li>
+                            <li class="pt-4"><a href="#" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75"><span class="text-opacity-100 text-white font-medium">Phone:</span> +1 234 567 910</a></li>
+                            <li class="pt-4"><a href="#" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75"><span class="text-opacity-100 text-white font-medium">Email:</span> demoemail@gmail.com</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="border border-white border-opacity-30 md:mt-[70px] mt-[30px] mb-[30px]"/>
+                <p class="text-center font-Sora font-normal text-base leading-7 text-white text-opacity-75">&copy; 2024 Company All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Area End Here -->
+
+    <script src="assets/js/alpine.min.js" defer></script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/slider.js"></script>
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/modal.js"></script>
+    <script src="assets/js/aos.js"></script>
+    <script src="assets/js/aos_script.js"></script>
+
+</body>
+</html>

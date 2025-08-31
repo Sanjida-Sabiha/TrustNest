@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<!-- Sign In Modal -->
+<div id="signInModal" class="modal hidden fixed inset-0 overflow-auto bg-primaryColor bg-opacity-50 z-50">
+    <div class="modal-content relative z-[999] bg-white rounded-R_30 lg:w-960 w-auto lg:mx-auto mx-5 my-20">
+        <div class="lg:flex items-start gap-[30px]">
+            <div class="lg:block hidden">
+                <img class="lg:w-[470px] w-full" src="assets/img/signPage/image-1.png" alt="">
+            </div>
+            <div class="lg:py-0 py-10">
+                <div class="bg-SecondaryColor bg-opacity-25 md:w-10 w-7 md:h-10 h-7 rounded-full md:p-3 p-2 absolute md:right-4 right-6">
+                    <a href="#" onclick="closeModal('signInModal'); return false;" class="w-8 h-8 bg-primaryColor bg-opacity-15 flex items-center justify-center rounded-full ">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11 11L1 1M11 1L1 11" stroke="#121212" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="lg:w-410 w-full md:my-[110px] my-[60px] lg:px-0 md:px-10 px-4 text-center">
+                    <h4 class="font-Sora font-medium md:text-[38px] text-30xl leading-40 md:leading-46 text-primaryColor">Sign In</h4>
+                    <p class="md:w-350 w-full mx-auto font-Sora font-normal text-base leading-8 text-primaryColor text-opacity-75 pt-[15px]">Sign in to your account to get started with our platform.</p>
+                    <div class="mt-[30px]">
+                        <form>
+                            <input class="w-full border border-primaryColor border-opacity-20 text-secondaryColor py-[15px] pl-4 rounded-R_100 placeholder:text-secondaryColor placeholder:text-left placeholder:text-lg placeholder:leading-8 focus:outline-none" type="text" placeholder="Email address">
+                            <input class="mt-[15px] w-full border border-primaryColor border-opacity-20 text-secondaryColor py-[15px] pl-4 rounded-R_100 placeholder:text-secondaryColor placeholder:text-left placeholder:text-lg placeholder:leading-8 focus:outline-none" type="password" placeholder="Password">
+                            <div class="flex items-center group mt-[30px] w-full">
+                                <a href="#" class="py-[15px] lg:w-[85%] md:w-[90%] w-[80%] rounded-R_100 bg-btnBg text-white font-Sora font-medium text-base leading-7">Sign In</a>
+                                <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-btnBg w-[60px] h-[60px] rounded-[500px] items-center flex justify-center">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg> 
+                                </a>
+                            </div>
+                        </form>
+                        <p class="pt-8 text-center font-Sora font-normal md:text-lg text-sm leading-6 md:leading-8 text-secondaryColor">Don’t have an account? <a href="#" onclick="openModal('signUpModal'); closeModal('signInModal'); return false;" class="underline"> Sign up</a></p>
+                        <a href="#" onclick="openModal('forgotPasswordModal'); closeModal('signInModal'); return false;" class="pt-[15px] block font-Sora font-normal md:text-lg text-sm leading-6 md:leading-8 text-center text-secondaryColor hover:underline">Forgot password?</a>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </div>
+        
+    </div>
+</div>
+
+<!-- Sign Up Modal -->
+<div id="signUpModal" class="modal hidden fixed inset-0 overflow-auto bg-primaryColor bg-opacity-50 z-50 ">
+    <div class="modal-content relative z-[999] bg-white rounded-R_30 lg:w-960 w-auto lg:mx-auto mx-5 my-20">
+        <div class="lg:flex items-start gap-[30px]">
+            <div class="lg:block hidden">
+                <img class="lg:w-[470px] w-full" src="assets/img/signPage/image-2.png" alt="">
+            </div>
+            <div class="lg:py-0 py-10">
+                <div class="bg-SecondaryColor bg-opacity-25 md:w-10 w-7 md:h-10 h-7 rounded-full md:p-3 p-2 absolute md:right-[15px] right-6">
+                    <a href="#" onclick="closeModal('signUpModal'); return false;" class="w-8 h-8 bg-primaryColor bg-opacity-15 flex items-center justify-center rounded-full">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11 11L1 1M11 1L1 11" stroke="#121212" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="lg:w-410 w-full mt-20 lg:px-0 md:px-10 px-4 text-center">
+                    <h4 class="font-Sora font-medium md:text-[38px] text-30xl leading-40 md:leading-46 text-primaryColor">Create Account</h4>
+                    <p class="md:w-350 w-full mx-auto font-Sora font-normal text-base leading-8 text-primaryColor text-opacity-75 pt-[15px]">Create your account to get started with our platform.</p>
+                    <div class="mt-[30px]">
+                        <form>
+                            <input class="w-full border border-primaryColor border-opacity-20 text-secondaryColor py-[15px] pl-4 rounded-R_100 placeholder:text-secondaryColor placeholder:text-left placeholder:text-lg placeholder:leading-8 focus:outline-none" type="text" placeholder="Name">
+                            <input class="mt-[15px] w-full border border-primaryColor border-opacity-20 text-secondaryColor py-[15px] pl-4 rounded-R_100 placeholder:text-secondaryColor placeholder:text-left placeholder:text-lg placeholder:leading-8 focus:outline-none" type="text" placeholder="Email address">
+                            <input class="mt-[15px] w-full border border-primaryColor border-opacity-20 text-secondaryColor py-[15px] pl-4 rounded-R_100 placeholder:text-secondaryColor placeholder:text-left placeholder:text-lg placeholder:leading-8 focus:outline-none" type="password" placeholder="Password">
+                            <div class="flex items-center group mt-[30px] w-full">
+                                <a href="#" class="py-[15px] lg:w-[85%] md:w-[90%] w-[80%] rounded-R_100 bg-btnBg text-white font-Sora font-medium text-base leading-7">Sign Up</a>
+                                <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-btnBg w-[60px] h-[60px] rounded-[500px] items-center flex justify-center">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg> 
+                                </a>
+                            </div>
+                        </form>
+                        
+                        <p class="pt-[30px] block font-Sora font-normal md:text-lg text-sm leading-6 md:leading-8 text-center text-secondaryColor">By clicking Sign Up, you agree to our <a href="#" class="underline">Terms & Conditions and Privacy Policy</a>.</a>
+                        <p class="pt-[15px] text-center font-Sora font-normal md:text-lg text-sm leading-6 md:leading-8 text-secondaryColor">Have an account? <a href="#" onclick="openModal('signInModal'); closeModal('signUpModal'); return false;" class="underline">Sign In</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div id="forgotPasswordModal" class="modal hidden fixed inset-0 overflow-auto bg-primaryColor bg-opacity-50 z-50 ">
+    <div class="modal-content relative bg-white lg:w-960 w-auto lg:mx-auto mx-5 my-20 rounded-R_30">
+        <div class="lg:flex items-start gap-[30px]">
+            <div class="lg:block hidden">
+                <img class="lg:w-[470px] w-full" src="assets/img/signPage/image-3.png" alt="">
+            </div>
+            <div class="lg:py-0 py-10">
+                <div class="bg-SecondaryColor bg-opacity-25 md:w-10 w-7 md:h-10 h-7 rounded-full md:p-3 p-2 absolute md:right-[15px] right-6">
+                    <a href="#" onclick="closeModal('forgotPasswordModal'); return false;" class="w-8 h-8 bg-primaryColor bg-opacity-15 flex items-center justify-center rounded-full">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11 11L1 1M11 1L1 11" stroke="#121212" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="lg:w-410 w-full md:my-[180px] my-16 lg:px-0 md:px-10 px-4 text-center">
+                    <h4 class="font-Sora font-medium md:text-[38px] text-30xl leading-40 md:leading-46 text-primaryColor">Forgot Password?</h4>
+                    <p class="md:w-350 w-full mx-auto font-Sora font-normal text-base leading-8 text-primaryColor text-opacity-75 pt-[15px]">No worries, we'll send you an email with instructions.</p>
+                    <div class="mt-[30px]">
+                        <form>
+                            <input class="w-full border border-primaryColor border-opacity-20 text-secondaryColor py-[15px] pl-4 rounded-R_100 placeholder:text-secondaryColor placeholder:text-left placeholder:text-lg placeholder:leading-8 focus:outline-none" type="text" placeholder="Email address">
+                            <div class="flex items-center group mt-[30px] w-full">
+                                <a href="#" class="py-[15px] lg:w-[85%] md:w-[90%] w-[80%] rounded-R_100 bg-btnBg text-white font-Sora font-medium text-base leading-7">Send Instructions</a>
+                                <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-btnBg w-[60px] h-[60px] rounded-[500px] items-center flex justify-center">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg> 
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+</body>
+</html>

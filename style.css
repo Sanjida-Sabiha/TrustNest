@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.swiper-pagination-bullet {
+    width: 10px !important;
+    height: 10px !important;
+    
+}
+
+.swiper-pagination-bullet-active {
+    background: #04225E !important;
+}
+
+/* Rotate 180 degrees */
+.rotate-180 {
+    transform: rotate(180deg);
+}
+
+
+/* CountUp */
+
+@property --num-users {
+    syntax: "<integer>";
+    initial-value: 0;
+    inherits: false;
+  }
+  
+  @property --num-reg-users {
+    syntax: "<integer>";
+    initial-value: 0;
+    inherits: false;
+  }
+
+  @property --num-percent {
+    syntax: "<integer>";
+    initial-value: 0;
+    inherits: false;
+  }
+  
+  @keyframes counter {
+    from {
+        --num-users: 0;
+        --num-reg-users: 0;
+        --num-percent:0;
+    }
+    to {
+        --num-users: 14;
+        --num-reg-users: 52;
+        --num-percent:365;
+    }
+  }

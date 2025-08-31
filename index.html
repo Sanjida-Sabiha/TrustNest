@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="assets/img/footer-logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustNest</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/css/aos.css">
+</head>
+<body>
+    <!-- Header Area Start Here -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="flex justify-between items-center py-5">
+                    <div>
+                        <a class="" href="index.html">
+                            <img class="flex-shrink-0" src="assets/img/logo.svg" alt="logo">
+                        </a>
+                    </div>
+                    
+                    <!-- Desktop menu -->
+                    <div class="hidden lg:block">
+                        <ul class="flex list-none items-center w-full">
+                            <li class="pr-[21px]"><a href="#" class="text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Home</a></li>
+                            <li class="px-[21px]"><a href="about.html" class="text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">About Us</a></li>
+                            <li class="px-[21px]"><a href="insurance.html" class="text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Insurance</a></li>
+                            <li class="px-[21px]"><a href="plans.html" class="text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Plans</a></li>
+                            <li class="group flex items-center relative" id="featuresDropdown">
+                                <a href="#" class="pl-[21px] inline-flex items-center text-lg font-Sora font-normal leading-6 text-secondaryColor ">
+                                    Pages
+                                    <svg id="dropdownIcon" class="ml-2 transition-transform duration-200 group-hover:rotate-180" xmlns="http://www.w3.org/2000/svg" width="11" height="6" fill="none" viewBox="0 0 11 6">
+                                        <path d="M1.5 1L5.5 5L9.5 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </a>
+                                <!-- Dropdown content -->
+                                <ul id="dropdownMenu" class="bg-white absolute -left-12 top-[1.6rem] w-60 py-1 list-none border border-primaryColor border-opacity-75 rounded-md hidden z-10">
+                                    <li>
+                                        <a href="blog.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Blog Page</a>
+                                    </li>
+                                    <li>
+                                        <a href="blog-post.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Blog Details Page</a>
+                                    </li>
+                                    <li>
+                                        <a href="insurance-details.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Insurance Details Page</a>
+                                    </li>
+                                    <li>
+                                        <a href="contact.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Contact Page</a>
+                                    </li>
+                                    <li>
+                                        <a href="404.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">404 Page</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div  onclick="openModal('signInModal'); return false;" class=" hidden lg:flex items-center group">
+                            <a href="#" class="bg-primaryColor py-2 px-7 rounded-R_100 text-white font-Sora font-medium text-base leading-7">Sign In</a>
+                            <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-primaryColor w-11 h-11 rounded-full items-center flex justify-center">
+                                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg> 
+                            </a>
+                        </div>
+                        <!-- Container for loading modals -->
+                        <div id="modalContainer"></div>
+                    </div>
+
+                    <!-- Menu button for mobile -->
+                    <div class="flex items-center lg:hidden sm:block">
+                        <button id="mobileMenuButton" class="focus:outline-none">
+                            <svg id="menuIcon" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="black">
+                                <path id="menuOpenIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                                <path id="menuCloseIcon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <!-- Mobile Menu -->
+                <div id="mobileMenu" class="border-b border-b-gray-50 hidden rounded mx-5 mt-2 transition-height transition-all duration-1000 ease-in-out overflow-hidden absolute inset-x-0 top-16 z-20 bg-cardBg2">
+                    <div class="py-10">
+                        <ul class="dropdown flex flex-col gap-y-5">
+                            <li class="px-5"><a href="#" class="text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Home</a></li>
+                            <li class="px-5"><a href="about.html" class="text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">About</a></li>
+                            <li class="px-5"><a href="insurance.html" class="text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Insurance</a></li>
+                            <li class="px-5"><a href="plans.html" class="text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Plans</a></li>
+                            <li class="px-5 group relative">
+                                <!-- Icon added here for the mobile menu -->
+                                <a href="javascript:void(0);" id="mobileFeaturesToggle" class=" pb-5 flex justify-between text-lg font-Sora font-normal leading-6 text-secondaryColor hover:text-btnBg items-center">
+                                    Pages
+                                    <svg id="mobileDropdownIcon" class="ml-2 transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="11" height="6" fill="none" viewBox="0 0 11 6">
+                                        <path d="M1.5 1L5.5 5L9.5 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </a>
+                                <ul id="mobileDropdownMenu" class="hidden bg-bg mb-5 rounded-md shadow-2xl bg-white">
+                                    <!-- Dropdown items -->
+                                    <li>
+                                        <a href="blog.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Blog Page</a>
+                                    </li>
+                                    <li>
+                                        <a href="blog-post.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Blog Details Page</a>
+                                    </li>
+                                    <li>
+                                        <a href="insurance-details.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Insurance Details Page</a>
+                                    </li>
+                                    <li>
+                                        <a href="contact.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">Contact Page</a>
+                                    </li>
+                                    <li>
+                                        <a href="404.html" class="text-base font-medium font-Sora block px-5 py-3 text-primaryColor hover:text-btnBg hover:transition hover:ease-in-out hover:duration-500">404 Page</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mb-10">
+                        <div  onclick="openModal('signInModal'); return false;" class=" lg:hidden flex items-center justify-center group">
+                            <a href="#" class="bg-primaryColor py-2 px-7 rounded-R_100 text-white font-Sora font-medium text-base leading-7">Sign In</a>
+                            <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-primaryColor w-11 h-11 rounded-full items-center flex justify-center">
+                                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg> 
+                            </a>
+                        </div>
+                        <!-- Container for loading modals -->
+                        <div id="modalContainer"></div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- Header Area End Here -->
+
+
+    <!-- Banner Area Start Here -->
+    <section class="lg:mt-[100px] mt-10">
+        <div
+            data-aos="fade-down"
+            data-aos-duration="1000"
+            data-aos-offset="20"
+            data-aos-once="true" 
+            class="container">
+            <div class="lg:w-960 w-full">
+                <h1 class="font-Sora font-bold lg:text-88xl md:text-56xl text-[38px] leading-[48px] md:leading-68 lg:leading-98 text-primaryColor">Your Life, Health, and Future—Protected</h1>
+            </div>
+            <div class="flex lg:flex-row flex-col-reverse justify-between lg:items-center lg:mt-10 mt-4">
+                <div class="flex items-center group lg:mt-0 mt-4">
+                    <a href="#" class="bg-btnBg py-[15px] text-center md:w-[201px] w-[280px] rounded-R_100 text-white font-Sora font-medium text-lg leading-8">Get a Quote</a>
+                    <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-btnBg w-[60px] h-[60px] rounded-full items-center flex justify-center">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg> 
+                    </a>
+                </div>
+                <p class="lg:w-520 w-full font-Sora md:text-lg text-base leading-7 md:leading-8 text-primaryColor text-opacity-75 font-normal">Secure Your Tomorrow with Our Comprehensive Plans. From health to home, life to auto, we've got you covered with plans tailored to your needs.</p>
+            </div>
+        </div>
+        <img
+        data-aos="zoom-in"
+        data-aos-duration="1000"
+        data-aos-offset="20"
+        data-aos-once="true"
+        class="md:mt-[70px] mt-7 mx-auto xl:px-0 px-5" src="assets/img/homePage/banner.png" alt="">
+    </section>
+    <!-- Banner Area End Here -->
+
+    <!-- About Area Start Here -->
+    <section class="lg:mt-[150px] mt-10">
+        <div class="container xl:px-0">
+            <div
+            data-aos="fade-down"
+            data-aos-duration="1000"
+            data-aos-offset="20"
+            data-aos-once="true"
+            class="flex lg:flex-row flex-col justify-between xl:gap-[140px] md:gap-10 gap-4 items-start">
+                <div class="lg:w-300 w-full">
+                    <h4 class="font-Sora font-normal text-lg leading-8 text-primaryColor text-opacity-75">About</h4>
+                    <img class="md:mt-[30px] mt-4 lg:block hidden rounded-R_30" src="assets/img/homePage/about.png" alt="">
+                </div>
+                <div class="lg:w-850 w-full">
+                    <p class="xl:indent-[195px] font-Sora font-medium lg:text-48xl md:text-30xl text-xl leading-8 md:leading-42 lg:leading-58 text-primaryColor">With years of experience and thousands of satisfied clients, we’re committed to providing you with personalized insurance solutions that offer peace of mind.</p>
+                    <img class="mt-[30px] lg:hidden block lg:w-auto w-full rounded-R_30" src="assets/img/homePage/about.png" alt="">
+                    <div class="flex items-center group md:mt-10 mt-4">
+                        <a href="#" class="bg-btnBg py-[15px] md:w-[201px] w-[280px] text-center rounded-R_100 text-white font-Sora font-medium text-lg leading-8">Learn More</a>
+                        <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-btnBg w-[60px] h-[60px] rounded-full items-center flex justify-center">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg> 
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About Area End Here -->
+
+
+    <!-- Trust Area Start Here -->
+    <section class="lg:mt-[150px] md:mt-20 mt-10">
+        <div class="container">
+            <div
+            data-aos="fade-down"
+            data-aos-duration="1000"
+            data-aos-offset="20"
+            data-aos-once="true"
+            class="md:w-520 w-full mx-auto text-center">
+                <h4 class="md:text-58xl text-36xl leading-46 md:leading-68 text-primaryColor font-Sora font-bold">Why Thousands Trust Us</h4>
+                <p class="font-Sora font-normal text-lg leading-8 text-primaryColor text-opacity-75 pt-[18px]">From health to home, life to auto, we've got you covered with plans tailored to your needs.</p>
+            </div>
+            <div
+            data-aos="fade-down"
+            data-aos-duration="1000"
+            data-aos-offset="20"
+            data-aos-once="true"
+            class="md:mt-[70px] mt-10 flex xl:flex-row flex-col justify-between xl:gap-[75px] gap-10">
+                <div class="xl:w-585 w-full flex flex-col md:gap-y-[30px] gap-y-4">
+                    <div class="bg-cardBg p-[30px] rounded-R_30">
+                        <div class="flex md:flex-row flex-col gap-4 items-start">
+                            <div class="w-6 mt-1">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M0 12C0 5.3832 5.3832 0 12 0C14.1112 0 16.0929 0.554123 17.8173 1.51798C18.4724 1.88416 18.5412 2.76815 18.0105 3.29883C17.5996 3.70978 16.9594 3.766 16.4449 3.49565C15.1149 2.79671 13.6032 2.4 12 2.4C6.7068 2.4 2.4 6.7068 2.4 12C2.4 17.2932 6.7068 21.6 12 21.6C17.2932 21.6 21.6 17.2932 21.6 12C21.6 11.5808 21.573 11.1676 21.5207 10.7625C21.4655 10.3357 21.5908 9.89981 21.8951 9.59554C22.5664 8.92423 23.6988 9.19728 23.85 10.1345C23.948 10.7422 24 11.365 24 12C24 18.6168 18.6168 24 12 24C5.3832 24 0 18.6168 0 12Z" fill="#0CB0F7"/>
+                                    <path d="M23.6459 2.40045C23.1772 1.93199 22.4176 1.93199 21.949 2.40045L11.1004 13.2453C10.7365 13.6091 10.1466 13.6091 9.78271 13.2453L7.33702 10.8005C6.8684 10.332 6.10878 10.332 5.64015 10.8005C5.17129 11.2691 5.17129 12.0292 5.64015 12.4979L9.50035 16.3568C10.0202 16.8764 10.8629 16.8764 11.3827 16.3568L23.6459 4.09793C24.1147 3.62923 24.1147 2.86915 23.6459 2.40045Z" fill="#0CB0F7"/>
+                                </svg>
+                            </div>
+                            <div class="md:w-[486px] w-full">
+                                <h4 class="font-Sora font-medium text-22xl leading-32 text-primaryColor">Personalized Service</h4>
+                                <p class="font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 text-primaryColor text-opacity-75 pt-[15px]">Our agents work closely with you to understand your needs and recommend the best options.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-cardBg p-[30px] rounded-R_30">
+                        <div class="flex md:flex-row flex-col gap-4 items-start">
+                            <div class="w-6 mt-1">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M0 12C0 5.3832 5.3832 0 12 0C14.1112 0 16.0929 0.554123 17.8173 1.51798C18.4724 1.88416 18.5412 2.76815 18.0105 3.29883C17.5996 3.70978 16.9594 3.766 16.4449 3.49565C15.1149 2.79671 13.6032 2.4 12 2.4C6.7068 2.4 2.4 6.7068 2.4 12C2.4 17.2932 6.7068 21.6 12 21.6C17.2932 21.6 21.6 17.2932 21.6 12C21.6 11.5808 21.573 11.1676 21.5207 10.7625C21.4655 10.3357 21.5908 9.89981 21.8951 9.59554C22.5664 8.92423 23.6988 9.19728 23.85 10.1345C23.948 10.7422 24 11.365 24 12C24 18.6168 18.6168 24 12 24C5.3832 24 0 18.6168 0 12Z" fill="#0CB0F7"/>
+                                    <path d="M23.6459 2.40045C23.1772 1.93199 22.4176 1.93199 21.949 2.40045L11.1004 13.2453C10.7365 13.6091 10.1466 13.6091 9.78271 13.2453L7.33702 10.8005C6.8684 10.332 6.10878 10.332 5.64015 10.8005C5.17129 11.2691 5.17129 12.0292 5.64015 12.4979L9.50035 16.3568C10.0202 16.8764 10.8629 16.8764 11.3827 16.3568L23.6459 4.09793C24.1147 3.62923 24.1147 2.86915 23.6459 2.40045Z" fill="#0CB0F7"/>
+                                </svg>
+                            </div>
+                            <div class="md:w-[486px] w-full">
+                                <h4 class="font-Sora font-medium text-22xl leading-32 text-primaryColor">Affordable Rates</h4>
+                                <p class="font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 text-primaryColor text-opacity-75 pt-[15px]">Competitive pricing to protect your assets without breaking the bank.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-cardBg p-[30px] rounded-R_30">
+                        <div class="flex md:flex-row flex-col gap-4 items-start">
+                            <div class="w-6 mt-1">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M0 12C0 5.3832 5.3832 0 12 0C14.1112 0 16.0929 0.554123 17.8173 1.51798C18.4724 1.88416 18.5412 2.76815 18.0105 3.29883C17.5996 3.70978 16.9594 3.766 16.4449 3.49565C15.1149 2.79671 13.6032 2.4 12 2.4C6.7068 2.4 2.4 6.7068 2.4 12C2.4 17.2932 6.7068 21.6 12 21.6C17.2932 21.6 21.6 17.2932 21.6 12C21.6 11.5808 21.573 11.1676 21.5207 10.7625C21.4655 10.3357 21.5908 9.89981 21.8951 9.59554C22.5664 8.92423 23.6988 9.19728 23.85 10.1345C23.948 10.7422 24 11.365 24 12C24 18.6168 18.6168 24 12 24C5.3832 24 0 18.6168 0 12Z" fill="#0CB0F7"/>
+                                    <path d="M23.6459 2.40045C23.1772 1.93199 22.4176 1.93199 21.949 2.40045L11.1004 13.2453C10.7365 13.6091 10.1466 13.6091 9.78271 13.2453L7.33702 10.8005C6.8684 10.332 6.10878 10.332 5.64015 10.8005C5.17129 11.2691 5.17129 12.0292 5.64015 12.4979L9.50035 16.3568C10.0202 16.8764 10.8629 16.8764 11.3827 16.3568L23.6459 4.09793C24.1147 3.62923 24.1147 2.86915 23.6459 2.40045Z" fill="#0CB0F7"/>
+                                </svg>
+                            </div>
+                            <div class="md:w-[486px] w-full">
+                                <h4 class="font-Sora font-medium text-22xl leading-32 text-primaryColor">Quick Claims Processing</h4>
+                                <p class="font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 text-primaryColor text-opacity-75 pt-[15px]">We’re here when you need us the most. Get quick, efficient support.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-cardBg p-[30px] rounded-R_30">
+                        <div class="flex md:flex-row flex-col gap-4 items-start">
+                            <div class="w-6 mt-1">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M0 12C0 5.3832 5.3832 0 12 0C14.1112 0 16.0929 0.554123 17.8173 1.51798C18.4724 1.88416 18.5412 2.76815 18.0105 3.29883C17.5996 3.70978 16.9594 3.766 16.4449 3.49565C15.1149 2.79671 13.6032 2.4 12 2.4C6.7068 2.4 2.4 6.7068 2.4 12C2.4 17.2932 6.7068 21.6 12 21.6C17.2932 21.6 21.6 17.2932 21.6 12C21.6 11.5808 21.573 11.1676 21.5207 10.7625C21.4655 10.3357 21.5908 9.89981 21.8951 9.59554C22.5664 8.92423 23.6988 9.19728 23.85 10.1345C23.948 10.7422 24 11.365 24 12C24 18.6168 18.6168 24 12 24C5.3832 24 0 18.6168 0 12Z" fill="#0CB0F7"/>
+                                    <path d="M23.6459 2.40045C23.1772 1.93199 22.4176 1.93199 21.949 2.40045L11.1004 13.2453C10.7365 13.6091 10.1466 13.6091 9.78271 13.2453L7.33702 10.8005C6.8684 10.332 6.10878 10.332 5.64015 10.8005C5.17129 11.2691 5.17129 12.0292 5.64015 12.4979L9.50035 16.3568C10.0202 16.8764 10.8629 16.8764 11.3827 16.3568L23.6459 4.09793C24.1147 3.62923 24.1147 2.86915 23.6459 2.40045Z" fill="#0CB0F7"/>
+                                </svg>
+                            </div>
+                            <div class="md:w-[486px] w-full">
+                                <h4 class="font-Sora font-medium text-22xl leading-32 text-primaryColor">24/7 Support</h4>
+                                <p class="font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 text-primaryColor text-opacity-75 pt-[15px]">Help is always just a call away. We’re here for you whenever you need us.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                data-aos="zoom-in"
+                data-aos-duration="1000"
+                data-aos-offset="20"
+                data-aos-once="true"
+                class="xl:w-630 w-full">
+                    <img class="w-full" src="assets/img/homePage/about-1.png" alt="">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Trust Area End Here -->
+
+    <!-- Solutions Area Start Here -->
+    <section class="lg:mt-[150px] md:mt-20 mt-10 xl:w-[1400px] w-auto xl:mx-auto mx-5 bg-cardBg2 rounded-R_30 ">
+        <div class="container">
+            <div
+            data-aos="fade-down"
+            data-aos-duration="1000"
+            data-aos-offset="20"
+            data-aos-once="true"
+            class="lg:py-[100px] py-10">
+                <div class="flex xl:flex-row flex-col justify-between xl:items-center xl:gap-y-0 gap-y-4">
+                    <h4 class="lg:w-658 w-full md:text-58xl text-36xl leading-46 md:leading-68 text-primaryColor font-Sora font-bold">Insurance Solutions That Fit Your Life</h4>
+                    <p class="lg:w-520 w-full font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 text-primaryColor text-opacity-75">Secure Your Tomorrow with Our Comprehensive Plans. From health to home, life to auto, we've got you covered with plans tailored to your needs.</p>
+                </div>
+                <div class="lg:mt-[70px] mt-10 grid lg:grid-cols-2 grid-cols-1 gap-[30px]">
+                    <div class="bg-white rounded-R_30 md:p-[45px] p-7">
+                        <div class="flex md:flex-row flex-col md:gap-[30px] gap-4 items-start">
+                            <img class="md:w-auto w-12" src="assets/img/homePage/health.svg" alt="">
+                            <div>
+                                <h4 class="font-Sora font-medium text-24xl leading-34 text-primaryColor">Health Insurance</h4>
+                                <p class="font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75 pt-[15px]">Affordable health plans designed to keep you and your family protected.</p>
+                                <div class="flex items-center group md:mt-[30px] mt-4">
+                                    <a href="#" class="py-2 md:w-[140px] w-52 text-center rounded-R_100 border border-primaryColor border-opacity-20 text-primaryColor font-Sora font-medium text-base leading-7">Learn More</a>
+                                    <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 border border-primaryColor border-opacity-20 w-11 h-11 rounded-full items-center flex justify-center">
+                                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="#04225E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg> 
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-R_30 md:p-[45px] p-7">
+                        <div class="flex md:flex-row flex-col md:gap-[30px] gap-4 items-start">
+                            <img class="md:w-auto w-12" src="assets/img/homePage/home.svg" alt="">
+                            <div>
+                                <h4 class="font-Sora font-medium text-24xl leading-34 text-primaryColor">Home Insurance</h4>
+                                <p class="font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75 pt-[15px]">Safeguard your home and belongings from the unexpected occurrence .</p>
+                                <div class="flex items-center group md:mt-[30px] mt-4">
+                                    <a href="#" class="py-2 md:w-[140px] w-52 text-center rounded-R_100 border border-primaryColor border-opacity-20 text-primaryColor font-Sora font-medium text-base leading-7">Learn More</a>
+                                    <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 border border-primaryColor border-opacity-20 w-11 h-11 rounded-full items-center flex justify-center">
+                                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="#04225E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg> 
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-R_30 md:p-[45px] p-7">
+                        <div class="flex md:flex-row flex-col md:gap-[30px] gap-4 items-start">
+                            <img class="md:w-auto w-12" src="assets/img/homePage/car.svg" alt="">
+                            <div>
+                                <h4 class="font-Sora font-medium text-24xl leading-34 text-primaryColor">Auto Insurance</h4>
+                                <p class="font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75 pt-[15px]">Drive your auto with confidence, knowing you’re covered on every journey.</p>
+                                <div class="flex items-center group md:mt-[30px] mt-4">
+                                    <a href="#" class="py-2 md:w-[140px] w-52 text-center rounded-R_100 border border-primaryColor border-opacity-20 text-primaryColor font-Sora font-medium text-base leading-7">Learn More</a>
+                                    <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 border border-primaryColor border-opacity-20 w-11 h-11 rounded-full items-center flex justify-center">
+                                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="#04225E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg> 
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-R_30 md:p-[45px] p-7">
+                        <div class="flex md:flex-row flex-col md:gap-[30px] gap-4 items-start">
+                            <img class="md:w-auto w-12" src="assets/img/homePage/insurance.svg" alt="">
+                            <div>
+                                <h4 class="font-Sora font-medium text-24xl leading-34 text-primaryColor">Life Insurance</h4>
+                                <p class="font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75 pt-[15px]">Plan for the future with coverage options that provide security and support.</p>
+                                <div class="flex items-center group md:mt-[30px] mt-4">
+                                    <a href="#" class="py-2 md:w-[140px] w-52 text-center rounded-R_100 border border-primaryColor border-opacity-20 text-primaryColor font-Sora font-medium text-base leading-7">Learn More</a>
+                                    <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 border border-primaryColor border-opacity-20 w-11 h-11 rounded-full items-center flex justify-center">
+                                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="#04225E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg> 
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Solutions Area End Here -->
+
+    <!-- Process Area Start Here -->
+    <section class="xl:w-[1400px] w-auto xl:mx-auto mx-5 mt-5 rounded-R_30 bg-primaryColor">
+        <div class="container">
+            <div
+            data-aos="fade-down"
+            data-aos-duration="1000"
+            data-aos-offset="20"
+            data-aos-once="true"
+            class="lg:py-[100px] py-10">
+                <div class="lg:w-773 w-full mx-auto text-center">
+                    <h4 class="md:text-58xl text-36xl leading-46 md:leading-68 text-white font-Sora font-bold">Easy, Transparent Process</h4>
+                    <p class="lg:w-520 w-full mx-auto font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 text-white text-opacity-75 pt-[18px]">From health to home, life to auto, we've got you covered with plans tailored to your needs.</p>
+                </div>
+                <div class="lg:mt-[70px] mt-10 grid xl:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-[30px]">
+                    <div>
+                        <h4 class="font-Sora font-semibold text-24xl leading-34 text-white">1</h4>
+                        <hr class="border border-white border-opacity-30 md:my-[30px] my-4"/>
+                        <div class="lg:w-350 w-full">
+                            <h4 class="font-Sora font-medium md:text-24xl text-xl leading-8 md:leading-34 text-white">Get a Free Quote</h4>
+                            <p class="font-Sora font-normal text-base leading-7 text-white text-opacity-75 pt-[15px]">Start with a quick free quote for your insurance, no-obligation quote.</p>        
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-Sora font-semibold text-24xl leading-34 text-white">2</h4>
+                        <hr class="border border-white border-opacity-30 md:my-[30px] my-4"/>
+                        <div class="lg:w-350 w-full">
+                            <h4 class="font-Sora font-medium md:text-24xl text-xl leading-8 md:leading-34 text-white">Choose Your Plan</h4>
+                            <p class="font-Sora font-normal text-base leading-7 text-white text-opacity-75 pt-[15px]">Select the insurance coverage that’s right for your need.</p>        
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-Sora font-semibold text-24xl leading-34 text-white">3</h4>
+                        <hr class="border border-white border-opacity-30 md:my-[30px] my-4"/>
+                        <div class="lg:w-350 w-full">
+                            <h4 class="font-Sora font-medium md:text-24xl text-xl leading-8 md:leading-34 text-white">Enjoy Peace of Mind</h4>
+                            <p class="font-Sora font-normal text-base leading-7 text-white text-opacity-75 pt-[15px]">Stay protected and rest easy knowing we’ve got you covered.</p>        
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:mt-[70px] mt-7">
+                    <div class="flex items-center group justify-center">
+                        <a href="#" class="bg-btnBg py-[15px] md:w-[201px] w-[260px] text-center rounded-R_100 text-white font-Sora font-medium text-lg leading-8">Get in Touch</a>
+                        <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-btnBg w-[60px] h-[60px] rounded-full items-center flex justify-center">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg> 
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Process Area End Here -->
+
+    <!-- Planning Area Start Here -->
+    <section class="lg:mt-[150px] md:mt-20 mt-10">
+        <div class="container">
+            <div
+            data-aos="fade-down"
+            data-aos-duration="1000"
+            data-aos-offset="20"
+            data-aos-once="true"
+            class="flex xl:flex-row flex-col justify-between items-start xl:gap-y-0 gap-y-4">
+                <h4 class="xl:w-658 w-full md:text-58xl text-36xl leading-46 md:leading-68 text-primaryColor font-Sora font-bold">Coverage Plans to Meet Your Needs</h4>
+                <div>
+                    <p class="lg:w-520 w-full font-Sora font-normal text-lg leading-8 text-primaryColor text-opacity-75">We offer flexible pricing and a variety of plans to ensure you find a policy that fits your budget.</p>
+                    <div class="lg:mt-[30px] mt-4">
+                        <div class="flex md:flex-row flex-col items-center gap-4">
+                            <div class="flex gap-4 items-center">
+                                <h4 class="font-Sora font-semibold text-lg leading-8 text-primaryColor">Monthly</h4>
+                                <label class="relative flex items-center cursor-pointer">
+                                    <input type="checkbox" value="" class="sr-only peer" checked onclick="togglePricing()">
+                                    <div class="w-[70px] h-[30px] bg-btnBg hover:bg-btnBg peer-focus:outline-0 rounded-full peer transition-all ease-in-out duration-500 peer-checked:after:-translate-x-[34px] peer-checked:after:border-transparent after:content-[''] after:absolute after:top-[3px] after:right-[6px] after:bg-white after:border-btnBg after:border after:rounded-full after:h-6 after:w-6 after:transition-all dark:border-gray-600 peer-checked:bg-btnBg hover:peer-checked:bg-btnBg"></div>
+                                </label>
+                                <h4 class="font-Sora font-semibold text-lg leading-8 text-primaryColor">Yearly</h4>
+                            </div>
+                            <p class="font-Sora font-normal text-lg leading-8 text-primaryColor text-opacity-75">(Save 20%)</p>
+                        </div>
+                    </div>                    
+                </div>
+            </div>
+            <div
+            data-aos="fade-down"
+            data-aos-duration="1000"
+            data-aos-offset="20"
+            data-aos-once="true"
+            class="xl:mt-[70px] mt-10 grid lg:grid-cols-2 grid-cols-1 gap-[30px]">
+                <div class="border border-primaryColor border-opacity-20 md:p-[30px] p-5 rounded-R_30">
+                    <div class="flex items-center justify-between">
+                        <div class="w-350">
+                            <h4 class="font-Sora font-semibold text-24xl leading-34 text-primaryColor">Health Insurance</h4>
+                            <p class="font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75 pt-[15px]">Plans tailored to provide accessible healthcare with maximum benefits.</p>
+                        </div>
+                        <h4 id="price1" class="font-Sora font-semibold text-34xl leading-44 text-primaryColor">$59</h4>
+                    </div>
+                    <hr class="border border-primaryColor border-opacity-20 my-[30px]"/>
+                    <ul>
+                        <li class="flex gap-2 items-start font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                            <svg class="mt-1" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="18" height="18" rx="9" fill="#0CB0F7"/>
+                                <path d="M5.25 9L8.0625 11.5L12.75 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Coverage for pre-existing conditions
+                        </li>
+                        <li class="mt-[15px] flex gap-2 items-start font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                            <svg class="mt-1" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="18" height="18" rx="9" fill="#0CB0F7"/>
+                                <path d="M5.25 9L8.0625 11.5L12.75 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Access to a wide network of hospitals and clinics
+                        </li>
+                        <li class="mt-[15px] flex gap-2 items-start font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                            <svg class="mt-1" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="18" height="18" rx="9" fill="#0CB0F7"/>
+                                <path d="M5.25 9L8.0625 11.5L12.75 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Mental health support and wellness programs
+                        </li>
+                        <li class="mt-[15px] flex gap-2 items-start font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                            <svg class="mt-1" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="18" height="18" rx="9" fill="#0CB0F7"/>
+                                <path d="M5.25 9L8.0625 11.5L12.75 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Dental, Vision, and Maternity Coverage
+                        </li>
+                    </ul>
+                    <div class="flex items-center group mt-[30px]">
+                        <a href="plans.html" class="bg-cardBg2 py-[15px] md:w-[201px] w-[245px] text-center rounded-R_100 text-btnBg font-Sora font-medium text-lg leading-8">Get a Quote</a>
+                        <a href="plans.html" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-cardBg2 w-[60px] h-[60px] rounded-full items-center flex justify-center">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="#0CB0F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg> 
+                        </a>
+                    </div>
+                </div>
+
+                <div class="border border-primaryColor border-opacity-20 md:p-[30px] p-5 rounded-R_30">
+                    <div class="flex items-center justify-between">
+                        <div class="w-350">
+                            <h4 class="font-Sora font-semibold text-24xl leading-34 text-primaryColor">Home Insurance</h4>
+                            <p class="font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75 pt-[15px]">Safeguard your home and belongings from unforeseen events.</p>
+                        </div>
+                        <h4 id="price2" class="font-Sora font-semibold text-34xl leading-44 text-primaryColor">$99</h4>
+                    </div>
+                    <hr class="border border-primaryColor border-opacity-20 my-[30px]"/>
+                    <ul>
+                        <li class="flex gap-2 items-start font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                            <svg class="mt-1" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="18" height="18" rx="9" fill="#0CB0F7"/>
+                                <path d="M5.25 9L8.0625 11.5L12.75 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Full coverage for structural damage and belongings
+                        </li>
+                        <li class="mt-[15px] flex gap-2 items-start font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                            <svg class="mt-1" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="18" height="18" rx="9" fill="#0CB0F7"/>
+                                <path d="M5.25 9L8.0625 11.5L12.75 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Liability protection for accidents on your property
+                        </li>
+                        <li class="mt-[15px] flex gap-2 items-start font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                            <svg class="mt-1" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="18" height="18" rx="9" fill="#0CB0F7"/>
+                                <path d="M5.25 9L8.0625 11.5L12.75 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Additional living expenses if your home becomes uninhabitable
+                        </li>
+                        <li class="mt-[15px] flex gap-2 items-start font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                            <svg class="mt-1" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="18" height="18" rx="9" fill="#0CB0F7"/>
+                                <path d="M5.25 9L8.0625 11.5L12.75 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            High-Value Item Protection, Flood Coverage
+                        </li>
+                    </ul>
+                    <div class="flex items-center group mt-[30px]">
+                        <a href="plans.html" class="bg-cardBg2 py-[15px] md:w-[201px] w-[245px] text-center rounded-R_100 text-btnBg font-Sora font-medium text-lg leading-8">Get a Quote</a>
+                        <a href="plans.html" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-cardBg2 w-[60px] h-[60px] rounded-full items-center flex justify-center">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="#0CB0F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg> 
+                        </a>
+                    </div>
+                </div>
+
+                <div class="border border-primaryColor border-opacity-20 md:p-[30px] p-5 rounded-R_30">
+                    <div class="flex items-center justify-between">
+                        <div class="w-350">
+                            <h4 class="font-Sora font-semibold text-24xl leading-34 text-primaryColor">Auto Insurance</h4>
+                            <p class="font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75 pt-[15px]">Drive with confidence with our auto insurance that covers everything.</p>
+                        </div>
+                        <h4 id="price3" class="font-Sora font-semibold text-34xl leading-44 text-primaryColor">$79</h4>
+                    </div>
+                    <hr class="border border-primaryColor border-opacity-20 my-[30px]"/>
+                    <ul>
+                        <li class="flex gap-2 items-start font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                            <svg class="mt-1" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="18" height="18" rx="9" fill="#0CB0F7"/>
+                                <path d="M5.25 9L8.0625 11.5L12.75 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Coverage for accidents, theft, and weather-related damage
+                        </li>
+                        <li class="mt-[15px] flex gap-2 items-start font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                            <svg class="mt-1" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="18" height="18" rx="9" fill="#0CB0F7"/>
+                                <path d="M5.25 9L8.0625 11.5L12.75 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Roadside assistance and rental car reimbursement
+                        </li>
+                        <li class="mt-[15px] flex gap-2 items-start font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                            <svg class="mt-1" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="18" height="18" rx="9" fill="#0CB0F7"/>
+                                <path d="M5.25 9L8.0625 11.5L12.75 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Personalized deductibles to fit your budget
+                        </li>
+                        <li class="mt-[15px] flex gap-2 items-start font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                            <svg class="mt-1" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="18" height="18" rx="9" fill="#0CB0F7"/>
+                                <path d="M5.25 9L8.0625 11.5L12.75 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Accident Forgiveness, New Car Replacement, GAP Coverage
+                        </li>
+                    </ul>
+                    <div class="flex items-center group mt-[30px]">
+                        <a href="plans.html" class="bg-cardBg2 py-[15px] md:w-[201px] w-[245px] text-center rounded-R_100 text-btnBg font-Sora font-medium text-lg leading-8">Get a Quote</a>
+                        <a href="plans.html" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-cardBg2 w-[60px] h-[60px] rounded-full items-center flex justify-center">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="#0CB0F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg> 
+                        </a>
+                    </div>
+                </div>
+
+                <div class="border border-primaryColor border-opacity-20 md:p-[30px] p-5 rounded-R_30">
+                    <div class="flex items-center justify-between">
+                        <div class="w-350">
+                            <h4 class="font-Sora font-semibold text-24xl leading-34 text-primaryColor">Life Insurance</h4>
+                            <p class="font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75 pt-[15px]">Plan for the future with confidence by choosing a life insurance policy.</p>
+                        </div>
+                        <h4 id="price4" class="font-Sora font-semibold text-34xl leading-44 text-primaryColor">$149</h4>
+                    </div>
+                    <hr class="border border-primaryColor border-opacity-20 my-[30px]"/>
+                    <ul>
+                        <li class="flex gap-2 items-start font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                            <svg class="mt-1" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="18" height="18" rx="9" fill="#0CB0F7"/>
+                                <path d="M5.25 9L8.0625 11.5L12.75 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Flexible terms: 10, 20, or 30 years
+                        </li>
+                        <li class="mt-[15px] flex gap-2 items-start font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                            <svg class="mt-1" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="18" height="18" rx="9" fill="#0CB0F7"/>
+                                <path d="M5.25 9L8.0625 11.5L12.75 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Living benefits and cash value options
+                        </li>
+                        <li class="mt-[15px] flex gap-2 items-start font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                            <svg class="mt-1" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="18" height="18" rx="9" fill="#0CB0F7"/>
+                                <path d="M5.25 9L8.0625 11.5L12.75 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Guaranteed death benefit and financial peace of mind
+                        </li>
+                        <li class="mt-[15px] flex gap-2 items-start font-Sora font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                            <svg class="mt-1" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="18" height="18" rx="9" fill="#0CB0F7"/>
+                                <path d="M5.25 9L8.0625 11.5L12.75 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Child Coverage, Disability Income
+                        </li>
+                    </ul>
+                    <div class="flex items-center group mt-[30px]">
+                        <a href="plans.html" class="bg-cardBg2 py-[15px] md:w-[201px] w-[245px] text-center rounded-R_100 text-btnBg font-Sora font-medium text-lg leading-8">Get a Quote</a>
+                        <a href="plans.html" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-cardBg2 w-[60px] h-[60px] rounded-full items-center flex justify-center">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="#0CB0F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg> 
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Planning Area End Here -->
+
+
+    <!-- Testimonial Area Start Here -->
+    <section class="lg:mt-[150px] md:mt-20 mt-10">
+        <div class="container">
+            <div
+            data-aos="fade-down"
+            data-aos-duration="1000"
+            data-aos-offset="20"
+            data-aos-once="true"
+            class="lg:w-520 w-full mx-auto text-center">
+                <h4 class="md:text-58xl text-36xl leading-46 md:leading-68 text-primaryColor font-Sora font-bold">Our Customers Say It Best</h4>
+            </div>
+            <div
+            data-aos="fade-down"
+            data-aos-duration="1000"
+            data-aos-offset="20"
+            data-aos-once="true"
+            class="overflow-hidden unique md:mt-[70px] mt-8">
+                <div class="swiper-wrapper ">
+                    <div class="swiper-slide">
+                        <div class="md:flex xl:gap-[75px] gap-10 items-center">
+                            <img class="lg:w-auto w-40 md:mx-0 mx-auto" src="assets/img/homePage/testimonial.png" alt="">
+                            <div>
+                                <svg width="42" height="36" viewBox="0 0 42 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M42 0V7.2H40.2175C37.9151 7.2 36.0955 7.56923 34.7586 8.30769C33.4218 9.04615 32.4191 10.2646 31.7507 11.9631C31.1565 13.5877 30.8594 15.7292 30.8594 18.3877V26.5846L27.9629 20.9354C28.4828 20.64 29.1883 20.4185 30.0796 20.2708C30.9708 20.0492 31.8992 19.9385 32.8647 19.9385C35.0928 19.9385 36.9496 20.64 38.435 22.0431C39.9947 23.3723 40.7745 25.2923 40.7745 27.8031C40.7745 30.1662 40.0318 32.1231 38.5464 33.6738C37.1353 35.2246 35.1671 36 32.6419 36C31.008 36 29.4854 35.6308 28.0743 34.8923C26.6631 34.08 25.4748 32.7508 24.5093 30.9046C23.618 28.9846 23.1724 26.3262 23.1724 22.9292V20.8246C23.1724 15.4338 23.878 11.2246 25.2891 8.19692C26.7003 5.16923 28.7056 3.06461 31.305 1.88307C33.9045 0.627691 37.0239 0 40.6631 0H42ZM18.8276 0V7.2H17.0451C14.7427 7.2 12.9231 7.56923 11.5862 8.30769C10.2493 9.04615 9.24668 10.2646 8.57825 11.9631C7.98408 13.5877 7.687 15.7292 7.687 18.3877V26.5846L4.79045 20.9354C5.31034 20.64 6.01591 20.4185 6.90716 20.2708C7.79841 20.0492 8.72679 19.9385 9.69231 19.9385C11.9204 19.9385 13.7772 20.64 15.2626 22.0431C16.8223 23.3723 17.6021 25.2923 17.6021 27.8031C17.6021 30.1662 16.8594 32.1231 15.374 33.6738C13.9629 35.2246 11.9947 36 9.46949 36C7.83554 36 6.313 35.6308 4.90186 34.8923C3.49072 34.08 2.30239 32.7508 1.33687 30.9046C0.445623 28.9846 0 26.3262 0 22.9292V20.8246C0 15.4338 0.70557 11.2246 2.11671 8.19692C3.52785 5.16923 5.53316 3.06461 8.13263 1.88307C10.7321 0.627691 13.8515 0 17.4907 0H18.8276Z" fill="#D8F2FD"/>
+                                </svg>
+                                <h4 class="font-Sora font-normal lg:text-26xl text-22xl leading-32 lg:leading-40 text-primaryColor text-opacity-75 mt-[30px]">"Finding the right insurance was overwhelming until we found TrustNest. They made the process simple, and we felt supported every step of the way. Now, we have peace of mind knowing we're covered, and the team is always there for us if we need anything!"</h4>
+                                <h5 class="font-Sora font-semibold text-lg leading-8 text-primaryColor pt-[30px]">Trent Boult
+                                    <span class="block font-normal text-base leading-7 text-primaryColor text-opacity-75">
+                                        UI/UX Designer
+                                    </span>
+                                </h5>
+                            </div>
+                        </div>  
+                    </div>
+                </div>
+            </div>
+            <!-- Navigation buttons and pagination -->
+            <div
+            data-aos="fade-down"
+            data-aos-duration="1000"
+            data-aos-offset="20"
+            data-aos-once="true"
+            class="flex items-center justify-center md:mt-[70px] mt-10 lg:w-[255px] md:w-350 w-full mx-auto">
+                <button class="group flex items-center justify-center lg:w-[115px] w-20 h-14 lg:h-[60px] border border-borderColor rounded-full bg-transparent hover:bg-btnBg" aria-label="Previous slide" id="slider-previous-unique">
+                    <svg class="rotate-[180deg]" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M8.93814 17C8.93814 14.8782 9.78751 12.8434 11.2994 11.3431C12.8113 9.84283 14.8619 9 17 9M17 9C15.9413 9 14.893 8.79305 13.9149 8.39108C12.9368 7.98897 12.048 7.39966 11.2994 6.65686C10.5508 5.91391 9.95697 5.03202 9.55183 4.06143C9.14666 3.09084 8.93814 2.05055 8.93814 1M17 9H1" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:stroke-white"/>
+                    </svg>
+                </button>
+
+                <!-- Pagination -->
+                <div class="pagination w-[66px] mx-auto text-center text-white"></div>
+                
+                <button class="group flex items-center justify-center lg:w-[115px] w-20 h-14 lg:h-[60px] rounded-full bg-btnBg" aria-label="Next slide" id="slider-next-unique">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M8.93814 17C8.93814 14.8782 9.78751 12.8434 11.2994 11.3431C12.8113 9.84283 14.8619 9 17 9M17 9C15.9413 9 14.893 8.79305 13.9149 8.39108C12.9368 7.98897 12.048 7.39966 11.2994 6.65686C10.5508 5.91391 9.95697 5.03202 9.55183 4.06143C9.14666 3.09084 8.93814 2.05055 8.93814 1M17 9H1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonial Area End Here -->
+
+
+    <!-- Promo Area Start Here-->
+    <section class="lg:mt-[150px] md:mt-20 mt-10 xl:w-[1400px] w-auto xl:mx-auto mx-5 bg-cardBg2 rounded-R_30">
+        <div class="container">
+            <div
+            data-aos="fade-down"
+            data-aos-duration="1000"
+            data-aos-offset="20"
+            data-aos-once="true"
+            class="lg:py-[100px] py-10">
+                <div class="flex xl:flex-row flex-col justify-between items-center xl:gap-y-0 gap-y-7">
+                    <div class="lg:w-713 w-full xl:text-left text-center">
+                        <h4 class="md:text-58xl text-36xl leading-46 md:leading-68 text-primaryColor font-Sora font-bold">Let’s Secure Your Future</h4>
+                        <p class="md:w-630 w-full pt-4 font-Sora font-normal md:text-lg text-base leading-7 md:leading-8 text-primaryColor text-opacity-75">Ready to Secure Your Future?. Get started with a free quote today, or speak with one of our expert advisors.</p>
+                    </div>
+                    <div class="flex items-center group justify-center">
+                        <a href="#" class="bg-btnBg py-[15px] md:w-[201px] w-[245px] text-center rounded-R_100 text-white font-Sora font-medium text-lg leading-8">Get a Quote</a>
+                        <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-btnBg w-[60px] h-[60px] rounded-full items-center flex justify-center">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg> 
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Promo Area End Here-->
+
+    <!-- Footer Area Start Here -->
+    <footer class="my-5 xl:w-[1400px] w-auto mx-5 xl:mx-auto bg-primaryColor rounded-R_30">
+        <div class="container">
+            <div
+            data-aos="fade-down"
+            data-aos-duration="1000"
+            data-aos-offset="20"
+            data-aos-once="true"
+            class="lg:pt-[100px] pt-[30px] pb-[30px]">
+                <div class="flex lg:flex-row flex-col flex-wrap justify-between items-start xl:gap-[100px] lg:gap-0 gap-7"> 
+                    <div class="md:w-430 w-full">
+                        <a href="index.html">
+                            <img src="assets/img/footer-logo.svg" alt="">
+                        </a>
+                        <div class="mt-[30px]">
+                            <form class="flex md:flex-row flex-col gap-2">
+                                <input class="md:w-[238px] w-full bg-white bg-opacity-15 rounded-R_100 text-white text-opacity-75 py-2 pl-6" type="text" placeholder="Email address">
+                                <div class="flex items-center group">
+                                    <a href="#" class="py-2 md:w-[132px] w-64 text-center rounded-R_100 bg-btnBg text-white font-Sora font-medium text-base leading-7">Subscribe</a>
+                                    <a href="#" class="transition ease-in-out duration-500 group-hover:transition group-hover:ease-in-out group-hover:duration-500 group-hover:rotate-45 bg-btnBg w-11 h-11 rounded-full items-center flex justify-center">
+                                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M14.3639 1.63604L1.63593 14.364M14.3639 1.63604H1.63593M14.3639 1.63604V14.364" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg> 
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                        <p class="pt-4 font-Sora font-normal md:text-base text-sm leading-6 md:leading-7 text-white text-opacity-75">By clicking “Subscribe” you agree to the <a href="#" class="text-white underline">Terms & Conditions</a></p>
+                    </div>
+                    <div>
+                        <h4 class="font-Sora font-semibold text-xl leading-8 text-white">Quick Links</h4>
+                        <ul class="mt-8">
+                            <li><a href="index.html" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75 hover:text-white hover:transition hover:ease-in-out hover:duration-500">Home</a></li>
+                            <li class="pt-4"><a href="about.html" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75 hover:text-white hover:transition hover:ease-in-out hover:duration-500">About Us</a></li>
+                            <li class="pt-4"><a href="insurance.html" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75 hover:text-white hover:transition hover:ease-in-out hover:duration-500">Insurance</a></li>
+                            <li class="pt-4"><a href="plans.html" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75 hover:text-white hover:transition hover:ease-in-out hover:duration-500">Plans</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-Sora font-semibold text-xl leading-8 text-white">Company</h4>
+                        <ul class="mt-8">
+                            <li><a href="blog.html" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75 hover:text-white hover:transition hover:ease-in-out hover:duration-500">Blog</a></li>
+                            <li class="pt-4"><a href="contact.html" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75 hover:text-white hover:transition hover:ease-in-out hover:duration-500">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="xl:w-[300px] w-full">
+                        <h4 class="font-Sora font-semibold text-xl leading-8 text-white">Location</h4>
+                        <ul class="mt-8">
+                            <li class=""><a href="#" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75"><span class="text-opacity-100 text-white font-medium">Address:</span> 123 Insurance Avenue Blissville, Serenity City, 45678</a></li>
+                            <li class="pt-4"><a href="#" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75"><span class="text-opacity-100 text-white font-medium">Phone:</span> +1 234 567 910</a></li>
+                            <li class="pt-4"><a href="#" class="font-Sora font-normal text-base leading-7 text-white text-opacity-75"><span class="text-opacity-100 text-white font-medium">Email:</span> demoemail@gmail.com</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="border border-white border-opacity-30 md:mt-[70px] mt-[30px] mb-[30px]"/>
+                <p class="text-center font-Sora font-normal text-base leading-7 text-white text-opacity-75">&copy; 2024 Company All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Area End Here -->
+
+    <script src="assets/js/alpine.min.js" defer></script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/slider.js"></script>
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/modal.js"></script>
+    <script src="assets/js/aos.js"></script>
+    <script src="assets/js/aos_script.js"></script>
+</body>
+</html>
